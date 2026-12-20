@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: stage2
   m_EditorClassIdentifier: Assembly-CSharp::ParentData
   WaitTime: 1
-  Voice: {fileID: 8300000, guid: 7eeb636e843fb2743a2e22cb97a64121, type: 3}
+  Voice: {fileID: 8300000, guid: d799b36f19bff7345b56a1cfb75f53d8, type: 3}
   speed: 10
   hp: 1
   knockback: 1.5

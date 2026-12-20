@@ -152,6 +152,7 @@ MonoBehaviour:
   ClickPower: 1
   StageCounter: 0
   Type: 0
+  _scoreText: {fileID: 1071211042}
 --- !u!4 &9246036
 Transform:
   m_ObjectHideFlags: 0
