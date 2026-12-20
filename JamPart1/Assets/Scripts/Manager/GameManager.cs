@@ -1,6 +1,18 @@
 using System;
+using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
+public enum StageType
+{
+    stage1,
+    stage2,
+    stage3,
+    stage4,
+    stage5,
+    Count
+}
 
 public class GameManager : MonoBehaviour
 {
@@ -8,9 +20,12 @@ public class GameManager : MonoBehaviour
 
     public static GameManager Instance { get; private set; }
 
+    public int Score => _score;
     [SerializeField] bool autoStart = true;
     [Tooltip("クリック1回あたりの攻撃力(後でアイテム強化する時用)")]
     public int ClickPower = 1;
+    public int StageCounter = 0;
+    public StageType Type;
 
     public State CurrentState { get; private set; } = State.Ready;
     public bool IsPlaying => CurrentState == State.Playing;
@@ -29,11 +44,16 @@ public class GameManager : MonoBehaviour
     public event Action<int> OnDefeatedChanged;      // 追い払った数
     public event Action<float, bool> OnGameOver;     // 最終秒数, ベスト更新したか
 
+    [SerializeField]
+    private TextMeshProUGUI _scoreText;
+    private int _score = 0;
+
     void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
         BestTime = PlayerPrefs.GetFloat(BestKey, 0f);
+        _scoreText.text = "Score:" + _score.ToString();
     }
 
     void Start()
@@ -48,6 +68,12 @@ public class GameManager : MonoBehaviour
         OnTimeChanged?.Invoke(SurvivalTime);
     }
 
+    public void AddScore(int value)
+    {
+        _score += value;
+        _scoreText.text = "Score:" + _score.ToString();
+    }
+
     public void StartGame()
     {
         SurvivalTime = 0f;
@@ -55,6 +81,7 @@ public class GameManager : MonoBehaviour
         CurrentState = State.Playing;
         OnGameStart?.Invoke();
         OnDefeatedChanged?.Invoke(0);
+        StartCoroutine(ChangeStage());
     }
 
     public void AddDefeated()
@@ -78,11 +105,28 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.Save();
         }
         OnGameOver?.Invoke(SurvivalTime, isNewBest);
+
+        StopAllCoroutines();
     }
 
     /// <summary>リトライボタンから呼ぶ。シーンを読み直す。</summary>
     public void Retry()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void StageUp()
+    {
+        StageCounter++;
+        Type = (StageType)StageCounter;
+    }
+
+    IEnumerator ChangeStage()
+    {
+        if(StageCounter < (int)StageType.Count)
+        {
+            yield return new WaitForSeconds(10);
+            StageUp();
+        }
     }
 }

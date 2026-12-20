@@ -17,7 +17,6 @@ public class ParentSpawner : MonoBehaviour
     [SerializeField] float maxSpeedScale = 2.5f;
 
     float timer;
-    readonly List<ParentData> candidates = new List<ParentData>();
 
     void Start()
     {
@@ -32,15 +31,14 @@ public class ParentSpawner : MonoBehaviour
         timer -= Time.deltaTime;
         if (timer > 0f) return;
 
-        float t = gm.SurvivalTime;
-        timer = Mathf.Max(minInterval, startInterval - t * intervalDecayPerSec);
+        timer = PickType().WaitTime;
 
-        Spawn(t);
+        Spawn(timer);
     }
 
     void Spawn(float elapsed)
     {
-        var data = PickType(elapsed);
+        var data = PickType();
         if (data == null || Kotatu.Instance == null) return;
 
         Vector2 center = Kotatu.Instance.transform.position;
@@ -54,24 +52,15 @@ public class ParentSpawner : MonoBehaviour
     }
 
     /// <summary>出現済み(unlockTime経過)の種類から、重み付きランダムで選ぶ。</summary>
-    ParentData PickType(float elapsed)
+    ParentData PickType()
     {
-        candidates.Clear();
-        float total = 0f;
-        foreach (var parentType in parentTypes)
-        {
-            if (parentType == null || elapsed < parentType.unlockTime) continue;
-            candidates.Add(parentType);
-            total += parentType.spawnWeight;
-        }
-        if (candidates.Count == 0) return null;
+        int num = GameManager.Instance.StageCounter;
 
-        float r = Random.value * total;
-        foreach (var d in candidates)
+        if(num >= parentTypes.Length-1)
         {
-            r -= d.spawnWeight;
-            if (r <= 0f) return d;
+            return parentTypes[parentTypes.Length-1];
         }
-        return candidates[candidates.Count - 1];
+
+        return parentTypes[num];
     }
 }

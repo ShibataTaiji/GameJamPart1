@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 78b6f4a3f3315894abc04fc9144a1321, type: 3}
-  m_Name: ParentData
+  m_Name: stage2
   m_EditorClassIdentifier: Assembly-CSharp::ParentData
-  displayName: "\u304A\u6BCD\u3055\u3093"
-  Voice: {fileID: 8300000, guid: d799b36f19bff7345b56a1cfb75f53d8, type: 3}
-  speed: 9.84
+  WaitTime: 1
+  Voice: {fileID: 8300000, guid: 7eeb636e843fb2743a2e22cb97a64121, type: 3}
+  speed: 10
   hp: 1
   knockback: 1.5
   unlockTime: 0
-  spawnWeight: 0.56
+  spawnWeight: 1.24
   shakeStrength: 0.08
   shakeRotation: 6
   serifs:

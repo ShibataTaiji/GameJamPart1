@@ -3,9 +3,10 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "ParentData", menuName = "Scriptable Objects/ParentData")]
 public class ParentData : ScriptableObject
 {
-    public string displayName = "お母さん";
+    [Header("待機時間")]
+    public float WaitTime;
 
-    [SerializeField]
+    [Header("出現時の声")]
     public AudioClip Voice;
 
     [Header("ステータス")]
