@@ -5,6 +5,9 @@ public class ParentData : ScriptableObject
 {
     public string displayName = "お母さん";
 
+    [SerializeField]
+    public AudioClip Voice;
+
     [Header("ステータス")]
     public float speed = 1.5f;
     [Tooltip("クリック何回で追い払えるか")]

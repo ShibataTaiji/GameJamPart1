@@ -197,7 +197,7 @@ MonoBehaviour:
   parentPrefab: {fileID: 4494244779069937159, guid: 3f407921d6b8fd447ae5ab86aff59322, type: 3}
   parentTypes:
   - {fileID: 11400000, guid: 2115abeb208d18846b8b56df8e7367a8, type: 2}
-  spawnRadius: 9
+  spawnRadius: 8
   startInterval: 2
   minInterval: 0.5
   intervalDecayPerSec: 0.015

@@ -44,11 +44,13 @@ public class ParentSpawner : MonoBehaviour
         if (data == null || Kotatu.Instance == null) return;
 
         Vector2 center = Kotatu.Instance.transform.position;
-        Vector2 pos = center + Random.insideUnitCircle.normalized * spawnRadius;
+        float angle = Random.Range(0f, Mathf.PI);   // 0〜180度 = 上半分
+        Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+        Vector2 pos = center + dir * spawnRadius;
 
-        var p = Instantiate(parentPrefab, pos, Quaternion.identity);
+        var mother = Instantiate(parentPrefab, pos, Quaternion.identity);
         float speedScale = Mathf.Min(maxSpeedScale, 1f + elapsed * speedGrowthPerSec);
-        p.Init(data, speedScale);
+        mother.Init(data, speedScale);
     }
 
     /// <summary>出現済み(unlockTime経過)の種類から、重み付きランダムで選ぶ。</summary>
@@ -56,11 +58,11 @@ public class ParentSpawner : MonoBehaviour
     {
         candidates.Clear();
         float total = 0f;
-        foreach (var d in parentTypes)
+        foreach (var parentType in parentTypes)
         {
-            if (d == null || elapsed < d.unlockTime) continue;
-            candidates.Add(d);
-            total += d.spawnWeight;
+            if (parentType == null || elapsed < parentType.unlockTime) continue;
+            candidates.Add(parentType);
+            total += parentType.spawnWeight;
         }
         if (candidates.Count == 0) return null;
 

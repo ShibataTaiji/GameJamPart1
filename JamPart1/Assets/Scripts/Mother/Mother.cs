@@ -19,6 +19,7 @@ public class Mother : MonoBehaviour
     float speed;
     bool isKnockback;
     bool reached;
+    AudioSource source;
 
     public void Init(ParentData data, float speedScale)
     {
@@ -30,7 +31,12 @@ public class Mother : MonoBehaviour
         StartShake();
 
         if (data.serifs != null && data.serifs.Length > 0)
+        {
             OnAnySerif?.Invoke(this, data.serifs[UnityEngine.Random.Range(0, data.serifs.Length)]);
+        }
+
+        source = GetComponent<AudioSource>();
+        source.PlayOneShot(Data.Voice);
     }
 
     // ---- 震えアニメーション ----
@@ -68,7 +74,8 @@ public class Mother : MonoBehaviour
         if (isKnockback) return;
 
         Vector2 target = kotatsu.transform.position;
-        transform.position = Vector2.MoveTowards(transform.position, target, speed * Time.deltaTime);
+        Vector2 dir = (target - (Vector2)transform.position).normalized;
+        transform.position += (Vector3)(dir * speed * Time.deltaTime);
 
         // こたつに触れたらゲームオーバー
         if (Vector2.Distance(transform.position, target) <= kotatsu.HitRadius)
