@@ -17,7 +17,7 @@ MonoBehaviour:
   hp: 1
   knockback: 1.5
   unlockTime: 0
-  spawnWeight: 1
+  spawnWeight: 0.56
   shakeStrength: 0.08
   shakeRotation: 6
   serifs:
