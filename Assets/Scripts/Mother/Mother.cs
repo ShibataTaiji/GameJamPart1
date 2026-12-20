@@ -8,10 +8,10 @@ public class Mother : MonoBehaviour
     public ParentData Data { get; private set; }
 
     // ---- SEや演出用のイベント ----
-    public static event Action<ParentEnemy> OnAnyHit;       // クリックされた
-    public static event Action<ParentEnemy> OnAnyDefeated;  // 追い払われた
-    public static event Action<ParentEnemy> OnAnyReached;   // こたつに触れた
-    public static event Action<ParentEnemy, string> OnAnySerif; // セリフ(出現時)
+    public static event Action<Mother> OnAnyHit;       // クリックされた
+    public static event Action<Mother> OnAnyDefeated;  // 追い払われた
+    public static event Action<Mother> OnAnyReached;   // こたつに触れた
+    public static event Action<Mother, string> OnAnySerif; // セリフ(出現時)
 
     int hp;
     float speed;
