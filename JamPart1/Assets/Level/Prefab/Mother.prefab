@@ -154,7 +154,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.7, y: 4}
+  m_Size: {x: 1.61, y: 3.22}
   m_EdgeRadius: 0
 --- !u!50 &5477995821467419860
 Rigidbody2D:

@@ -46,6 +46,12 @@ public class GameManager : MonoBehaviour
 
     [SerializeField]
     private TextMeshProUGUI _scoreText;
+    [SerializeField]
+    private TextMeshProUGUI _finalScoreText;
+    [SerializeField]
+    private TextMeshProUGUI _stageText;
+    [SerializeField]
+    private GameObject _gameOver;
     private int _score = 0;
 
     void Awake()
@@ -54,6 +60,7 @@ public class GameManager : MonoBehaviour
         Instance = this;
         BestTime = PlayerPrefs.GetFloat(BestKey, 0f);
         _scoreText.text = "Score:" + _score.ToString();
+        _stageText.text = "Level:" + ((int)Type + 1).ToString();
     }
 
     void Start()
@@ -107,6 +114,13 @@ public class GameManager : MonoBehaviour
         OnGameOver?.Invoke(SurvivalTime, isNewBest);
 
         StopAllCoroutines();
+        _finalScoreText.text = "Score:" + _score.ToString();
+        _gameOver.SetActive(true);
+    }
+
+    public void Title()
+    {
+        SceneManager.LoadScene("Title");
     }
 
     /// <summary>リトライボタンから呼ぶ。シーンを読み直す。</summary>
@@ -119,11 +133,12 @@ public class GameManager : MonoBehaviour
     {
         StageCounter++;
         Type = (StageType)StageCounter;
+        _stageText.text = "Level:" + ((int)Type+1).ToString();
     }
 
     IEnumerator ChangeStage()
     {
-        if(StageCounter < (int)StageType.Count)
+        while(StageCounter < ((int)StageType.Count-1))
         {
             yield return new WaitForSeconds(10);
             StageUp();

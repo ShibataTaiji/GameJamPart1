@@ -32,6 +32,7 @@ public class ClickHandler : MonoBehaviour
                 float d = Vector2.Distance(mother.transform.position, Kotatu.Instance.transform.position);
                 if (d < bestDist) { bestDist = d; best = mother; }
             }
+
             if (best != null)
             {
                 switch (GameManager.Instance.Type)
