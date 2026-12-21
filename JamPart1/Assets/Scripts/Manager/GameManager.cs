@@ -38,11 +38,9 @@ public class GameManager : MonoBehaviour
 
     const string BestKey = "KotatsuBestTime";
 
-    // ---- UIが購読するイベント ----
-    public event Action OnGameStart;
+    // ---- UIが購読するイベント ----;
     public event Action<float> OnTimeChanged;        // 毎フレーム: 現在の生存秒数
     public event Action<int> OnDefeatedChanged;      // 追い払った数
-    public event Action<float, bool> OnGameOver;     // 最終秒数, ベスト更新したか
 
     [SerializeField]
     private TextMeshProUGUI _scoreText;
@@ -59,8 +57,8 @@ public class GameManager : MonoBehaviour
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
         BestTime = PlayerPrefs.GetFloat(BestKey, 0f);
-        _scoreText.text = "Score:" + _score.ToString();
-        _stageText.text = "Level:" + ((int)Type + 1).ToString();
+        _scoreText.text = "スコア:" + _score.ToString();
+        _stageText.text = "レベル:" + ((int)Type + 1).ToString();
     }
 
     void Start()
@@ -78,7 +76,7 @@ public class GameManager : MonoBehaviour
     public void AddScore(int value)
     {
         _score += value;
-        _scoreText.text = "Score:" + _score.ToString();
+        _scoreText.text = "スコア:" + _score.ToString();
     }
 
     public void StartGame()
@@ -86,7 +84,7 @@ public class GameManager : MonoBehaviour
         SurvivalTime = 0f;
         DefeatedCount = 0;
         CurrentState = State.Playing;
-        OnGameStart?.Invoke();
+        EventManager.GameStart();
         OnDefeatedChanged?.Invoke(0);
         StartCoroutine(ChangeStage());
     }
@@ -111,10 +109,10 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetFloat(BestKey, BestTime);
             PlayerPrefs.Save();
         }
-        OnGameOver?.Invoke(SurvivalTime, isNewBest);
+        EventManager.GameOver(SurvivalTime,isNewBest);
 
         StopAllCoroutines();
-        _finalScoreText.text = "Score:" + _score.ToString();
+        _finalScoreText.text = "スコア:" + _score.ToString();
         _gameOver.SetActive(true);
     }
 
@@ -133,7 +131,7 @@ public class GameManager : MonoBehaviour
     {
         StageCounter++;
         Type = (StageType)StageCounter;
-        _stageText.text = "Level:" + ((int)Type+1).ToString();
+        _stageText.text = "レベル:" + ((int)Type+1).ToString();
     }
 
     IEnumerator ChangeStage()
